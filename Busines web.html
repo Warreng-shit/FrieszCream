@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <title>FriesZCream</title>
+
+    <style>
+
+        body {
+            background: #E3E3E3;
+            font-family: Poppins, sans-serif;
+            margin: 0;
+        }
+
+        h1 {
+            font-family: Fredoka, sans-serif;
+            margin: 0;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            background: #456882;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logotitle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logotitle img {
+            width: 90px;
+        }
+
+        .logotitle h1 {
+            color: beige;
+            font-size: 40px;
+        }
+
+        /* Nav */
+
+        .nav {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav a button {
+            background: #EFECE3;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .nav a button:hover {
+            background: #8FABD4;
+        }
+
+        /* Home Products */
+
+        .maincontainer {
+            background: #7AAACE;
+            margin: 75px auto;
+            padding: 40px;
+            border-radius: 15px;
+            border: 10px inset #5e87a3;
+        }
+
+        .products {
+            color: white;
+        }
+
+        .productcard {
+            border: none;
+            transition: .3s;
+        }
+
+        .productcard:hover {
+            transform: translateY(-6px);
+        }
+
+        .productimg {
+            background: #eaf3ff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .img-fluid {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .productname {
+            font-weight: 600;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .productcategory {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .productprice {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+
+        /* Product Page */
+
+        .con2 {
+            width: 70%;
+            padding: 40px;
+            border: 6px solid white;
+            background: #7AAACE;
+            border-radius: 25px;
+            margin: auto;
+            margin-top: 60px;
+        }
+
+        #kups {
+            float: left;
+            width: 300px;
+            border-radius: 20px;
+            margin-right: 35px;
+            border: 5px solid white;
+        }
+
+        #kups1 {
+            float: left;
+            width: 300px;
+          height:230px;
+            border-radius: 20px;
+            margin-right: 35px;
+            border: 5px solid white;
+        }
+
+
+        .con2 h1 {
+            color: #4238d4;
+        }
+
+        .con2 p {
+            margin-top: 40px;
+            color: aliceblue;
+        }
+
+        .price {
+            background: white;
+            padding: 5px;
+            border-radius: 10px;
+            display: inline-block;
+            margin-top: 30px;
+            font-size: 25px;
+            color: #1d86d6;
+        }
+
+        /* Popup */
+
+        .popupbox {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+            z-index: 999;
+            text-align: center;
+        }
+
+        .popupbox:target {
+            display: block;
+        }
+
+        .closebtn {
+            margin-top: 15px;
+            background: #456882;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Section Navigation */
+
+        section {
+            display: none;
+            padding: 30px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section:target {
+            display: block;
+        }
+
+        body:not(:has(section:target)) #home {
+            display: block;
+        }
+
+
+        /* Mobile */
+
+        @media(max-width:768px) {
+
+            .logotitle h1 {
+                font-size: 28px;
+            }
+
+            .img-fluid {
+                height: 200px;
+            }
+
+            #kups {
+                width: 100%;
+                float: none;
+                margin: 0 0 20px 0;
+            }
+           #kups1 {
+                width: 100%;
+                float: none;
+                margin: 0 0 20px 0;
+            }
+
+            .con2 {
+                width: 90%;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logotitle">
+            <img src="FrieszCream.png" href="#home">
+            <h1>FriesZCream</h1>
+        </div>
+
+        <div class="nav">
+            <a href="#about"><button>About</button></a>
+            <a href="#contact"><button>Contact</button></a>
+        </div>
+
+    </header>
+
+    <!-- HOME -->
+
+    <section id="home" class="maincontainer">
+
+        <div class="products">
+
+            <h2 class="mb-4 text-center">Our Best Sellers</h2>
+
+            <div class="row g-4">
+
+                <!-- FriesCream -->
+
+                <div class="col-md-4">
+                    <a href="#friescream" style="text-decoration:none;color:inherit;">
+                        <div class="card productcard">
+                            <div class="productimg">
+                                <img src="https://images.ctfassets.net/0dkgxhks0leg/79gSehnFdkaazEeLgxYXE1/c672b196dee40083a1cf50048c253af3/23_20TF_20Spr-Sum_Strawberry_20Mounds_20Fries.jpg"
+                                    class="img-fluid">
+                            </div>
+
+                            <div class="card-body text-center">
+                                <div class="productname">FriesCream Classic</div>
+                                <div class="productcategory">Fries & Ice Cream</div>
+                                <div class="productprice">₱30.00</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Chocolate Fudge -->
+
+                <div class="col-md-4">
+                    <a href="#chocofudge" style="text-decoration:none;color:inherit;">
+                        <div class="card productcard">
+                            <div class="productimg">
+                                <img src="https://www.allrecipes.com/thmb/24lenlO-T6UxXbBeeJHi5f66erY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/9420-old-fashioned-chocolate-fudge-DDMFS-hero-4x3-0529-a9e35a1759a74c0e99ac522fe3c58251.jpg"
+                                    class="img-fluid">
+                            </div>
+
+                            <div class="card-body text-center">
+                                <div class="productname">Chocolate Fudge</div>
+                                <div class="productcategory">Ice Cream Dessert</div>
+                                <div class="productprice">₱30.00</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Cheesecake -->
+
+                <div class="col-md-4">
+                    <a href="#cheesecake" style="text-decoration:none;color:inherit;">
+                        <div class="card productcard">
+                            <div class="productimg">
+                                <img src="https://www.allrecipes.com/thmb/jBAjBzZCHM8ISEy4ZZvg3zTWYz8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/276069homemade-cheesecakeKim4x3-eb1f8032a2e54eff99bc1ad0f9d3a8d4.jpg"
+                                    class="img-fluid">
+                            </div>
+
+                            <div class="card-body text-center">
+                                <div class="productname">Cheesecake</div>
+                                <div class="productcategory">Sweet Dessert</div>
+                                <div class="productprice">₱30.00</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+<!-- Dish page -->
+    <!-- Friescream  -->
+
+    <section id="friescream">
+
+        <div class="con2">
+
+            <img id="kups1"
+                src="https://images.ctfassets.net/0dkgxhks0leg/79gSehnFdkaazEeLgxYXE1/c672b196dee40083a1cf50048c253af3/23_20TF_20Spr-Sum_Strawberry_20Mounds_20Fries.jpg">
+            <h1>FriesCream</h1>
+
+            <p>
+                FriesCream Classic combines crispy golden fries with smooth and creamy
+                ice cream. The mix of salty and sweet flavors creates a unique snack
+                experience that is refreshing and satisfying.
+            </p>
+
+            <button class="price"><a href="#contact">₱30.00</a></button>
+
+            <br><br>
+
+            <a href="#home"><button class="closebtn">Back</button></a>
+
+        </div>
+
+    </section>
+
+    <!-- Chocofudge -->
+
+    <section id="chocofudge">
+
+        <div class="con2">
+
+            <img id="kups"
+                src="https://www.allrecipes.com/thmb/24lenlO-T6UxXbBeeJHi5f66erY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/9420-old-fashioned-chocolate-fudge-DDMFS-hero-4x3-0529-a9e35a1759a74c0e99ac522fe3c58251.jpg">
+
+            <h1>Chocolate Fudge</h1>
+
+            <p>
+                Our chocolate fudge is soft, rich, and full of delicious chocolate flavor.
+                Made with quality ingredients and prepared with care.
+            </p>
+
+            <button class="price"><a href="#contact">₱30.00</a></button>
+
+            <br><br>
+
+            <a href="#home"><button class="closebtn">Back</button></a>
+
+        </div>
+
+    </section>
+
+    <!-- Cheese Cake -->
+
+    <section id="cheesecake">
+
+        <div class="con2">
+
+            <img id="kups"
+                src="https://www.allrecipes.com/thmb/jBAjBzZCHM8ISEy4ZZvg3zTWYz8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/276069homemade-cheesecakeKim4x3-eb1f8032a2e54eff99bc1ad0f9d3a8d4.jpg">
+
+            <h1>Cheesecake </h1>
+
+            <p>
+                Cheesecake Delight is a rich and creamy dessert with a smooth texture
+                and a perfectly sweet flavor that cheesecake lovers will enjoy.
+            </p>
+
+            <button class="price"><a href="#contact">₱30.00</a></button>
+
+            <br><br>
+
+            <a href="#home"><button class="closebtn">Back</button></a>
+
+        </div>
+
+    </section>
+
+    <!-- About -->
+
+    <div id="about" class="popupbox">
+
+        <h3>About FriesZCream</h3>
+
+        <p>
+            FriesZCream offers a unique snack experience featuring crispy fries
+            paired with ice cream along with delicious desserts.
+        </p>
+
+        <a href="#"><button class="closebtn">Close</button></a>
+
+    </div>
+
+    <!-- Contact -->
+
+    <div id="contact" class="popupbox">
+
+        <h3>Contact Us</h3>
+
+        <p><strong>Facebook:</strong><br>
+            <a href="https://www.facebook.com/zssmyej">James Belga</a>
+        </p>
+
+        <p><strong>Email:</strong><br>
+            jamesbelga06@gmail.com</p>
+
+        <a href="#"><button class="closebtn">Close</button></a>
+
+    </div>
+
+</body>
+
+</html>
